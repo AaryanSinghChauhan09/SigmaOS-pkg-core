@@ -766,4 +766,44 @@ mod tests {
         assert_eq!(db.search("user agent").len(), 1);
         assert!(db.search("zzz").is_empty());
     }
+
+    #[test]
+    fn version_ok_checks_constraints() {
+        assert!(version_ok("1.0", &None));
+        assert!(version_ok(
+            "1.5",
+            &Some(Constraint::Gte(Version::parse("1.0").unwrap()))
+        ));
+        assert!(!version_ok(
+            "0.9",
+            &Some(Constraint::Gte(Version::parse("1.0").unwrap()))
+        ));
+        assert!(version_ok("invalid", &None));
+        assert!(!version_ok(
+            "invalid",
+            &Some(Constraint::Gte(Version::parse("1.0").unwrap()))
+        ));
+    }
+
+    #[test]
+    fn stats_returns_installed_and_total() {
+        let mut db = PackageDb::new();
+        db.add(pkg("a", "1.0", &[])).unwrap();
+        db.add(pkg("b", "1.0", &[])).unwrap();
+        db.add(pkg("c", "1.0", &[])).unwrap();
+        db.install("a", "1.0").unwrap();
+        db.install("b", "1.0").unwrap();
+        let (installed, total) = db.stats();
+        assert_eq!(installed, 2);
+        assert_eq!(total, 3);
+    }
+
+    #[test]
+    fn default_db_path_returns_xdg_path() {
+        let path = default_db_path();
+        assert!(path.is_some());
+        let p = path.unwrap();
+        assert!(p.to_string_lossy().contains("pkg"));
+        assert!(p.to_string_lossy().contains("db.json"));
+    }
 }
