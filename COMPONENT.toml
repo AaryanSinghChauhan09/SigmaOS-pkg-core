@@ -1,5 +1,5 @@
 # ---
-# schema: .sigmaos-component JSON schema (see https://example.com/sigmaos-component-spec)
+# schema: .sigmaos-component JSON schema
 # ---
 
 [component]
@@ -9,8 +9,20 @@ version = "0.1.0"
 format = "arch-pkg"
 id = "sigmaos-pkg-core"
 license = "GPL-3.0-or-later"
+description = "SigmaOS package_manager component"
 
 [component.metadata]
 category = "sigmaos"
 branch = "main"
 docs = "github-wiki"
+
+[contract]
+provides = ["package_manager"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "Component builds and functions correctly"
+next_milestone = "Integration with system profile"
+
+# ---
