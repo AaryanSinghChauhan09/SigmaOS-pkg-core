@@ -40,6 +40,8 @@ enum Commands {
     Check,
     /// List installed packages that depend on a package.
     Rdepends { name: String },
+    /// Show detailed package information (like `pacman -Qi`).
+    Info { name: String },
     /// Print database path.
     Path,
 }
@@ -131,6 +133,36 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Rdepends { name } => {
             for n in db.rdepends(&name) {
                 println!("{n}");
+            }
+        }
+        Commands::Info { name } => {
+            // Find package in database
+            let pkg = db
+                .packages
+                .values()
+                .find(|p| p.name == name)
+                .ok_or_else(|| format!("package '{}' not found", name))?;
+
+            println!("Name        : {}", pkg.name);
+            println!("Version     : {}", pkg.version);
+            println!("Architecture: {}", pkg.arch);
+            println!("Description : {}", pkg.description);
+            println!("Installed   : {}", if pkg.installed { "Yes" } else { "No" });
+
+            if !pkg.depends.is_empty() {
+                println!("Depends On  : {}", pkg.depends.join(" "));
+            }
+            if !pkg.provides.is_empty() {
+                println!("Provides    : {}", pkg.provides.join(" "));
+            }
+            if !pkg.conflicts.is_empty() {
+                println!("Conflicts   : {}", pkg.conflicts.join(" "));
+            }
+
+            // Show reverse dependencies
+            let rdeps = db.rdepends(&name);
+            if !rdeps.is_empty() {
+                println!("Required By : {}", rdeps.join(" "));
             }
         }
         Commands::Path => {
