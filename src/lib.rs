@@ -41,6 +41,9 @@ pub struct Package {
     pub provides: Vec<String>,
     #[serde(default)]
     pub conflicts: Vec<String>,
+    /// Files owned by this package (absolute paths), when known.
+    #[serde(default)]
+    pub files: Vec<String>,
     pub installed: bool,
 }
 
@@ -469,6 +472,7 @@ mod tests {
             depends: depends.iter().map(|s| s.to_string()).collect(),
             provides: vec![],
             conflicts: vec![],
+            files: vec![],
             installed: false,
         }
     }
@@ -666,6 +670,7 @@ mod tests {
             depends: vec![],
             provides: vec![],
             conflicts: vec![],
+            files: vec![],
             installed: false,
         })
         .unwrap();
@@ -692,6 +697,7 @@ mod tests {
                 depends: deps.iter().map(|d| d.to_string()).collect(),
                 provides: vec![],
                 conflicts: vec![],
+                files: vec![],
                 installed: false,
             })
             .unwrap();
@@ -716,6 +722,7 @@ mod tests {
             depends: vec![],
             provides: vec!["libfoo".into()],
             conflicts: vec![],
+            files: vec![],
             installed: false,
         })
         .unwrap();
@@ -727,6 +734,7 @@ mod tests {
             depends: vec!["libfoo>=2.0".into()],
             provides: vec![],
             conflicts: vec![],
+            files: vec![],
             installed: false,
         })
         .unwrap();
@@ -752,6 +760,7 @@ mod tests {
             depends: vec![],
             provides: vec!["mail-transport".into()],
             conflicts: vec![],
+            files: vec![],
             installed: false,
         })
         .unwrap();
