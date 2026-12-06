@@ -1,0 +1,79 @@
+# Maintainer: SigmaOS <https://github.com/AaryanSinghChauhan09/SigmaOS-pkg-core>
+# SigmaOS Screenshot — native Wayland screenshot and annotation overlay for
+# Hyprland. Pinned to a commit of AaryanSinghChauhan09/SigmaOS-screenshot until
+# the repo cuts its first v* release; the hourly sync then bumps pkgver and
+# the source checksum per release, as documented in the component's AGENTS.md.
+
+pkgname=sigmaos-screenshot
+pkgver=1.0.r376.ga9d7cd1
+_commit=a9d7cd173f25c140a2bacf66b3dd3d9bd7d38bd8
+pkgrel=1
+pkgdesc="Native Wayland screenshot and annotation overlay for Hyprland"
+arch=('x86_64' 'aarch64')
+url="https://github.com/AaryanSinghChauhan09/SigmaOS-screenshot"
+license=('GPL-3.0-only' 'OFL-1.1' 'ISC')
+depends=(
+  'hyprland'
+  'layer-shell-qt'
+  'libdeflate'
+  'qt6-base'
+  'tesseract'
+  'tesseract-data-eng'
+  'wayland'
+  'wl-clipboard'
+  'xdg-utils'
+)
+makedepends=(
+  'cmake'
+  'git'
+  'ninja'
+  'pkgconf'
+  'wayland-protocols'
+)
+checkdepends=('clang')
+options=('!debug')
+
+source=("sigmaos-screenshot::git+$url.git#commit=${_commit}")
+sha256sums=('SKIP')
+
+build() {
+  cmake -S sigmaos-screenshot -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build --parallel
+}
+
+check() {
+  # The smoke suite fsyncs its working documents under /tmp. On the CI
+  # droplets the build leaves about a gigabyte of dirty pages, and the
+  # flush that starts a few seconds into the suite makes those fsyncs stall
+  # long enough to overrun the suite's 5-second settle windows. Flush first.
+  local runtime_dir status started
+  started=$(date +%s%N); sync
+  echo "flushed dirty pages in $(( ($(date +%s%N) - started) / 1000000 )) ms"
+  runtime_dir=$(mktemp -d /dev/shm/sigmaos-screenshot-runtime.XXXXXX)
+  if QT_QPA_PLATFORM=offscreen QT_FORCE_STDERR_LOGGING=1 \
+    XDG_RUNTIME_DIR="$runtime_dir" \
+    ctest --test-dir build --output-on-failure --no-tests=error; then
+    status=0
+  else
+    status=$?
+    echo "the smoke suite exited with status $status" >&2
+  fi
+  rm -r -- "$runtime_dir"
+  return "$status"
+}
+
+package() {
+  cmake --install build --prefix "$pkgdir/usr"
+  install -Dm644 sigmaos-screenshot/README.md \
+    "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 sigmaos-screenshot/LICENSE \
+    "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 sigmaos-screenshot/assets/OFL.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/Neucha-OFL.txt"
+  install -Dm644 sigmaos-screenshot/assets/JetBrainsMono-OFL.txt \
+    sigmaos-screenshot/assets/Inter-OFL.txt \
+    sigmaos-screenshot/assets/Lucide-ISC.txt \
+    "$pkgdir/usr/share/licenses/$pkgname/"
+}
