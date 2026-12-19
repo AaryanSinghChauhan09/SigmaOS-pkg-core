@@ -1,6 +1,6 @@
 ---
 name: sigmaos-pkg-core-maintenance
-description: Maintain SigmaOS-pkg-core (sigmaos): SigmaOS package_manager component
+description: "Maintain SigmaOS-pkg-core (sigmaos): SigmaOS package_manager component"
 ---
 
 # SigmaOS-pkg-core Maintenance & Parity Skill
