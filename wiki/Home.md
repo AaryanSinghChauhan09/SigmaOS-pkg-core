@@ -1,6 +1,6 @@
 # SigmaOS-pkg-core
 
-SigmaOS package_manager component
+see docs/FUTURE_PLAN_DISTROS.md in the main.
 
 ## Overview
 
