@@ -9,7 +9,7 @@ version = "0.1.0"
 format = "arch-pkg"
 id = "sigmaos-pkg-core"
 license = "GPL-3.0-or-later"
-description = "see docs/FUTURE_PLAN_DISTROS.md in the main"
+description = "Package format core — name/version validation, dependency parsing, version-constraint matching"
 
 [component.metadata]
 category = "sigmaos"

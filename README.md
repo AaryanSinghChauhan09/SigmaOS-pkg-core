@@ -1,6 +1,6 @@
 # SigmaOS-pkg-core
 
-- **Description:** see docs/FUTURE_PLAN_DISTROS.md in the main
+- **Description:** Package format core — name/version validation, dependency parsing, version-constraint matching
 - **Kind:** package_manager
 - **Language:** Rust · **Maturity:** Stable
 - **Implementation:** Rust crate — 2 source file(s), ~998 non-empty LOC
