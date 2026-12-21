@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS package_manager component
+- **Description:** Package format core — name/version validation, dependency parsing, version-constraint matching
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `sigmaos-pkg-core` · Version `0.1.0` · Kind `package_manager` · Category `sigmaos`
 - **Declared Maturity:** `Stable` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
