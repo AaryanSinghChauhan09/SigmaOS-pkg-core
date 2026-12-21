@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-pkg-core
-- **Description:** see docs/FUTURE_PLAN_DISTROS.md in the main
+- **Description:** Package format core — name/version validation, dependency parsing, version-constraint matching
 - **Implementation:** Rust — 2 source file(s), ~998 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 2
-- **Last commit:** docs(skill): fill maintenance status fields from STATUS.md (2026-12-21)
-- **Working tree:** clean
+- **Last commit:** docs: replace FUTURE_PLAN pointer description with real component scope (2026-12-21)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
@@ -22,6 +22,15 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** package_manager
 - **Depends on:** —
+
+## What's next
+
+- **Declared maturity:** `Stable`
+- **Next milestone:** Integration with system profile
+- **Test evidence:** Component builds and functions correctly
+- Declared next milestone: Integration with system profile
+- Regression-watch: keep parity audits green, respond to fleet issues, and document behavior changes in `wiki/`.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development
 
