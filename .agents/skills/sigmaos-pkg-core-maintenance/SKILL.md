@@ -19,18 +19,18 @@ Use this skill whenever modifying `SigmaOS-pkg-core` code, tests, manifests, or 
 | **Category** | Package Management |
 | **Language** | unknown |
 | **License** | GPL-3.0-or-later |
-| **Tier** | Not recorded |
+| **Tier** | Not declared in COMPONENT.toml |
 | **Provides** | "package_manager" |
 | **Depends on** | None declared |
 
 ## 2. Current Status
 
-- **Working State:** Not recorded
-- **Maturity:** Not recorded
-- **Test Evidence:** Not recorded
-- **Next Milestone:** Not recorded
-- **CI Workflows:** Not recorded
-- **Git State:** Not recorded
+- **Working State:** Implemented — see STATUS.md
+- **Maturity:** Stable
+- **Test Evidence:** Component builds and functions correctly
+- **Next Milestone:** Integration with system profile
+- **CI Workflows:** rust-validation.yml
+- **Git State:** `main` @ e06c068; uncommitted changes present
 
 ## 3. Rules & Guidelines
 
