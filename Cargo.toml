@@ -3,7 +3,7 @@ name = "sigmaos-pkg-core"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS package management core (database, dependency resolution, transactions)"
+description = "Package format core — name/version validation, dependency parsing, version-constraint matching"
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
