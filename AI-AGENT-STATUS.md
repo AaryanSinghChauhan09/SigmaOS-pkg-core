@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 2 source file(s), ~998 LOC + 1 shell script(s), ~79 LOC
 - **Language:** rust · **Maturity:** Stable
 - **Tests:** no `tests/` dir · **CI workflows:** 2
-- **Last commit:** docs: replace FUTURE_PLAN pointer description with real component scope (2026-12-21)
-- **Working tree:** 1 uncommitted change(s)
+- **Last commit:** chore: sync Cargo.toml description from component manifest (2026-12-22)
+- **Working tree:** clean
 
 ## Connection status
 
