@@ -8,6 +8,7 @@ kind = "package_manager"
 version = "0.1.0"
 format = "arch-pkg"
 id = "sigmaos-pkg-core"
+language = "rust"
 license = "GPL-3.0-or-later"
 description = "Package format core — name/version validation, dependency parsing, version-constraint matching"
 
